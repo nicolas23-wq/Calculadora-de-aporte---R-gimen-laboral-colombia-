@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="card p-4">
+    <form method="post">
+      <div class="mb-3">
+        <label class="form-label">Nombre del empleado</label>
+        <input class="form-control" name="name" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Salario mensual (COP)</label>
+        <input class="form-control" name="salary" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Tasa ARL (porcentaje) — opcional</label>
+        <input class="form-control" name="arl_rate" placeholder="ej: 0.522">
+        <div class="form-text">Si no ingresas ARL, se usará el valor por defecto configurado.</div>
+      </div>
+      <button class="btn btn-primary">Calcular</button>
+    </form>
+  </div>
+{% endblock %}

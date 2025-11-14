@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="card p-4">
+    <h4>Resultado para: {{employee.name}}</h4>
+    <p>Salario base: <strong>{{ result.base_salary }}</strong> COP</p>
+    <h5>Pensión</h5>
+    <ul>
+      <li>Empleado: {{ result.pension.employee_pct }}% — {{ result.pension.employee_val }} COP</li>
+      <li>Empleador: {{ result.pension.employer_pct }}% — {{ result.pension.employer_val }} COP</li>
+    </ul>
+    <h5>Salud</h5>
+    <ul>
+      <li>Empleado: {{ result.health.employee_pct }}% — {{ result.health.employee_val }} COP</li>
+      <li>Empleador: {{ result.health.employer_pct }}% — {{ result.health.employer_val }} COP</li>
+    </ul>
+    <h5>ARL</h5>
+    <p>{{ result.arl.pct }}% — {{ result.arl.val }} COP</p>
+    <h5>Parafiscales</h5>
+    <p>{{ result.parafiscales.pct }}% — {{ result.parafiscales.val }} COP</p>
+    <h5>Totales</h5>
+    <ul>
+      <li>Total aportado por empleado: {{ result.totals.employee_total }} COP</li>
+      <li>Total aportado por empleador: {{ result.totals.employer_total }} COP</li>
+      <li>Total combinado: {{ result.totals.combined_total }} COP</li>
+    </ul>
+    <div class="mt-3">
+      <a class="btn btn-primary" href="{{ url_for('main.export_pdf', employee_id=employee.id) }}" target="_blank" rel="noopener">Descargar PDF</a>
+      <a class="btn btn-outline-primary ms-2" href="{{ url_for('main.export_xlsx', employee_id=employee.id) }}">Descargar XLSX</a>
+      <a class="btn btn-secondary ms-2" href="/">Nueva calculadora</a>
+    </div>
+  </div>
+{% endblock %}

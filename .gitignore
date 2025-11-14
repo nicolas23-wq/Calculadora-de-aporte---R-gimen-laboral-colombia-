@@ -1,0 +1,22 @@
+# Python cache
+__pycache__/
+*.pyc
+
+# Environment
+.env
+venv/
+.env.*
+*.env
+
+# Flask instance
+instance/
+
+# SQLite DB
+*.db
+
+# Reports or generated files
+samples/
+
+# System files
+.DS_Store
+Thumbs.db
